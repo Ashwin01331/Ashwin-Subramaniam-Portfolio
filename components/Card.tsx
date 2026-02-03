@@ -9,7 +9,7 @@ interface CardProps {
 
 export const Card: React.FC<CardProps> = ({ children, className = '', title, subtitle }) => {
   return (
-    <div className={`bg-nikeLightGray rounded-xl p-8 hover:bg-gray-200 transition-colors duration-300 ${className}`}>
+    <div className={`bg-nikeLightGray rounded-xl p-6 sm:p-8 hover:bg-nikeLightGray transition-colors duration-300 ${className}`}>
       {(title || subtitle) && (
         <div className="mb-4">
           {subtitle && <p className="text-nikeGray text-xs font-bold uppercase tracking-widest mb-1">{subtitle}</p>}

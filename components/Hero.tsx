@@ -375,7 +375,7 @@ export const Hero: React.FC<HeroProps> = ({ scrollToContent }) => {
   const canvasRef = useShaderBackground();
 
   return (
-    <section className="relative w-full h-[100dvh] overflow-hidden bg-nikeBlack flex flex-col items-center justify-center px-6">
+    <section className="relative w-full min-h-[100dvh] h-[100dvh] overflow-hidden bg-nikeBlack flex flex-col items-center justify-center px-4 sm:px-6 py-8 sm:py-0">
       <style>{`
         @keyframes fade-in-up {
           from {
@@ -407,10 +407,10 @@ export const Hero: React.FC<HeroProps> = ({ scrollToContent }) => {
       <div className="absolute inset-0 bg-black/40 z-0 pointer-events-none" />
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center text-center space-y-8 max-w-4xl mx-auto w-full">
+      <div className="relative z-10 flex flex-col items-center text-center space-y-6 sm:space-y-8 max-w-4xl mx-auto w-full">
         
         {/* Status Pills */}
-        <div className="flex flex-wrap justify-center gap-3 mb-4 animate-fade-in-up">
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-2 sm:mb-4 animate-fade-in-up">
           <StatusPill 
             text="Open to work" 
             dotColor="bg-green-600" 
@@ -423,34 +423,34 @@ export const Hero: React.FC<HeroProps> = ({ scrollToContent }) => {
 
         {/* Main Typography */}
         <div className="flex flex-col items-center space-y-2 animate-fade-in-up animation-delay-200">
-           <h2 className="font-heading font-bold text-lg md:text-xl uppercase tracking-[0.2em] text-gray-300">
+           <h2 className="font-heading font-bold text-sm sm:text-lg md:text-xl uppercase tracking-[0.15em] sm:tracking-[0.2em] text-gray-300">
             {RESUME_DATA.title.split('&')[0].trim()}
           </h2>
-          <h1 className="font-heading text-6xl md:text-8xl lg:text-9xl font-bold uppercase tracking-tighter text-white leading-[0.9]">
+          <h1 className="font-heading text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-bold uppercase tracking-tighter text-white leading-[0.9]">
             Ashwin<br/>Subramaniam
           </h1>
         </div>
 
         {/* Summary Snippet */}
-        <p className="font-medium text-base md:text-lg text-gray-200 max-w-md mx-auto leading-relaxed pt-4 animate-fade-in-up animation-delay-400">
-          Orchestrating projects. Securing digital landscapes. <br/> Just getting it done.
+        <p className="font-medium text-sm sm:text-base md:text-lg text-gray-200 max-w-md mx-auto leading-relaxed pt-2 sm:pt-4 animate-fade-in-up animation-delay-400">
+          Orchestrating projects. Securing digital landscapes. <br className="hidden sm:block"/> Just getting it done.
         </p>
 
         {/* CTA Area */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 mt-8 w-full justify-center animate-fade-in-up animation-delay-600">
+        <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mt-6 sm:mt-8 w-full max-w-xs sm:max-w-none mx-auto sm:mx-0 justify-center animate-fade-in-up animation-delay-600">
           <a
             href={RESUME_DATA.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-center gap-2 px-8 py-4 bg-white text-nikeBlack rounded-full font-heading font-bold uppercase tracking-wider text-sm hover:bg-gray-200 transition-all duration-300 w-full sm:w-auto min-w-[180px]"
+            className="group flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white text-nikeBlack rounded-full font-heading font-bold uppercase tracking-wider text-sm hover:bg-gray-200 transition-all duration-300 w-full sm:w-auto min-h-[44px] touch-manipulation"
           >
             Let's Connect
-            <Linkedin size={16} className="group-hover:translate-x-1 transition-transform" />
+            <Linkedin size={16} className="group-hover:translate-x-1 transition-transform shrink-0" />
           </a>
           
           <button
             onClick={scrollToContent}
-            className="group flex items-center justify-center gap-2 px-8 py-4 bg-transparent text-white border border-white rounded-full font-heading font-bold uppercase tracking-wider text-sm hover:bg-white/10 transition-all duration-300 w-full sm:w-auto min-w-[180px]"
+            className="group flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-transparent text-white border border-white rounded-full font-heading font-bold uppercase tracking-wider text-sm hover:bg-white/10 transition-all duration-300 w-full sm:w-auto min-h-[44px] touch-manipulation"
           >
             About Me
             <ArrowDown size={16} className="group-hover:translate-y-1 transition-transform" />
